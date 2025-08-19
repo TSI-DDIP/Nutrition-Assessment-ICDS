@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Child Nutrition Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#4F46E5',secondary:'#10B981'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+}
+input[type="number"] {
+-moz-appearance: textfield;
+}
+.result-animation {
+animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<header class="bg-white shadow-sm">
+<div class="container mx-auto px-4 py-4 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+<i class="ri-heart-pulse-line text-white ri-lg"></i>
+</div>
+<h1 class="text-xl font-bold text-gray-800">Child Nutrition Assessment</h1>
+</div>
+<button class="px-3 py-1 border border-gray-300 rounded-button text-sm flex items-center space-x-1">
+<span>EN</span>
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-translate-2-line"></i>
+</div>
+</button>
+</div>
+</header>
+<main class="container mx-auto px-4 py-8 max-w-3xl">
+<div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+<div class="bg-primary/10 px-6 py-4 border-b border-gray-100">
+<h2 class="text-lg font-semibold text-gray-800">Enter Child Details</h2>
+<p class="text-sm text-gray-600">Provide accurate information to assess nutritional status</p>
+</div>
+<form id="assessmentForm" class="p-6 space-y-6">
+<!-- Personal Information Card -->
+<div class="bg-gray-50 rounded-lg p-5 border border-gray-100">
+<h3 class="text-md font-medium text-gray-700 mb-4">Personal Information</h3>
+<div class="mb-5">
+<label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+<div class="flex space-x-4">
+<label class="flex-1">
+<input type="radio" name="gender" value="boy" class="hidden peer" required>
+<div class="flex items-center justify-center space-x-2 p-3 border-2 border-gray-200 rounded-lg cursor-pointer peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+<div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-500">
+<i class="ri-men-line ri-lg"></i>
+</div>
+<span class="font-medium">Boy</span>
+</div>
+</label>
+<label class="flex-1">
+<input type="radio" name="gender" value="girl" class="hidden peer" required>
+<div class="flex items-center justify-center space-x-2 p-3 border-2 border-gray-200 rounded-lg cursor-pointer peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+<div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center text-pink-500">
+<i class="ri-women-line ri-lg"></i>
+</div>
+<span class="font-medium">Girl</span>
+</div>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Age Group</label>
+<div class="inline-flex p-1 bg-gray-100 rounded-full">
+<label class="flex-1">
+<input type="radio" name="ageGroup" value="0-2" class="hidden peer" required>
+<div class="px-4 py-2 text-center rounded-full cursor-pointer peer-checked:bg-white peer-checked:shadow-sm peer-checked:text-primary transition-all whitespace-nowrap">0-2 years</div>
+</label>
+<label class="flex-1">
+<input type="radio" name="ageGroup" value="2-5" class="hidden peer" required>
+<div class="px-4 py-2 text-center rounded-full cursor-pointer peer-checked:bg-white peer-checked:shadow-sm peer-checked:text-primary transition-all whitespace-nowrap">2-5 years</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Measurements Card -->
+<div class="bg-gray-50 rounded-lg p-5 border border-gray-100">
+<h3 class="text-md font-medium text-gray-700 mb-4">Measurements</h3>
+<div class="mb-5">
+<label for="height" class="block text-sm font-medium text-gray-700 mb-2">Height</label>
+<div class="relative">
+<input
+type="number"
+id="height"
+min="45.0"
+max="120.0"
+step="0.5"
+placeholder="Enter height"
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+required
+>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">
+cm
+</div>
+</div>
+<p id="heightRangeInfo" class="mt-1 text-xs text-gray-500">Range: 45.0-120.0 cm (in 0.5 cm increments)</p>
+</div>
+<div>
+<label for="weight" class="block text-sm font-medium text-gray-700 mb-2">Weight</label>
+<div class="relative">
+<input
+type="number"
+id="weight"
+min="1.9"
+max="31.2"
+step="0.1"
+placeholder="Enter weight"
+class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+required
+>
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">
+kg
+</div>
+</div>
+<p class="mt-1 text-xs text-gray-500">Range: 1.9-31.2 kg (in 0.1 kg increments)</p>
+</div>
+</div>
+<div class="flex space-x-3">
+<button type="button" id="resetBtn" class="flex-1 px-4 py-3 border border-gray-300 rounded-button text-gray-700 font-medium hover:bg-gray-50 transition-colors whitespace-nowrap">
+Reset Form
+</button>
+<button type="submit" id="submitBtn" class="flex-1 px-4 py-3 bg-primary text-white font-medium rounded-button hover:bg-primary/90 transition-colors flex items-center justify-center whitespace-nowrap">
+<span>Check Status</span>
+<div class="w-5 h-5 ml-2 flex items-center justify-center">
+<i class="ri-arrow-right-line"></i>
+</div>
+</button>
+</div>
+</form>
+</div>
+<div id="resultContainer" class="hidden">
+<div class="bg-white rounded-lg shadow-md overflow-hidden result-animation">
+<div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+<div>
+<h2 class="text-lg font-semibold text-gray-800">Assessment Result</h2>
+<p class="text-sm text-gray-600">Based on WHO growth standards</p>
+</div>
+<div class="flex items-center space-x-2">
+<button id="printBtn" class="p-2 text-gray-500 hover:bg-gray-100 rounded-full">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-printer-line"></i>
+</div>
+</button>
+<button id="shareBtn" class="p-2 text-gray-500 hover:bg-gray-100 rounded-full">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-share-line"></i>
+</div>
+</button>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-center mb-6">
+<div id="statusIndicator" class="w-24 h-24 rounded-full flex items-center justify-center text-white font-bold text-xl">
+<div class="w-6 h-6 mr-1 flex items-center justify-center">
+<i id="statusIcon" class="ri-lg"></i>
+</div>
+<span id="statusText"></span>
+</div>
+</div>
+<div class="bg-gray-100 h-2 rounded-full mb-6 overflow-hidden">
+<div id="statusBar" class="h-full rounded-full"></div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-gray-50 p-4 rounded-lg">
+<p class="text-sm text-gray-500 mb-1">Height</p>
+<p class="text-lg font-medium" id="resultHeight">-- cm</p>
+</div>
+<div class="bg-gray-50 p-4 rounded-lg">
+<p class="text-sm text-gray-500 mb-1">Weight</p>
+<p class="text-lg font-medium" id="resultWeight">-- kg</p>
+</div>
+</div>
+<div class="bg-gray-50 p-4 rounded-lg mb-6">
+<p class="text-sm font-medium text-gray-700 mb-3">Category Thresholds</p>
+<div class="space-y-2" id="thresholdDetails"></div>
+</div>
+<div id="recommendationBox" class="p-4 rounded-lg mb-6">
+<h4 class="font-medium mb-2">Recommendations</h4>
+<p id="recommendationText" class="text-sm"></p>
+</div>
+<div class="bg-gray-50 p-4 rounded-lg">
+<p class="text-sm font-medium text-gray-700 mb-2">Next Steps</p>
+<ul class="text-sm text-gray-600 space-y-1 list-disc pl-5">
+<li>Schedule a follow-up assessment in 30 days</li>
+<li>Maintain a food diary to track nutritional intake</li>
+<li>Consult with a healthcare provider for personalized advice</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script id="nutritionDataScript">
+// Nutrition data based on WHO standards
+const nutritionData = {
+  "girl": {
+    "0-2": {
+      "45": { SAM: 1.9, MAM: 2.1, Normal: 3, Overweight: 3.3 },
+      "45.5": { SAM: 2, MAM: 2.1, Normal: 3.1, Overweight: 3.4 },
+      "46": { SAM: 2, MAM: 2.2, Normal: 3.2, Overweight: 3.5 },
+      "46.5": { SAM: 2.1, MAM: 2.3, Normal: 3.3, Overweight: 3.6 },
+      "47": { SAM: 2.2, MAM: 2.4, Normal: 3.4, Overweight: 3.7 },
+      "47.5": { SAM: 2.2, MAM: 2.4, Normal: 3.5, Overweight: 3.8 },
+      "48": { SAM: 2.3, MAM: 2.5, Normal: 3.6, Overweight: 4 },
+      "48.5": { SAM: 2.4, MAM: 2.6, Normal: 3.7, Overweight: 4.1 },
+      "49": { SAM: 2.4, MAM: 2.6, Normal: 3.8, Overweight: 4.2 },
+      "49.5": { SAM: 2.5, MAM: 2.7, Normal: 3.9, Overweight: 4.3 },
+      "50": { SAM: 2.6, MAM: 2.8, Normal: 4, Overweight: 4.5 },
+      "50.5": { SAM: 2.7, MAM: 2.9, Normal: 4.2, Overweight: 4.6 },
+      "51": { SAM: 2.8, MAM: 3, Normal: 4.3, Overweight: 4.8 },
+      "51.5": { SAM: 2.8, MAM: 3.1, Normal: 4.4, Overweight: 4.9 },
+      "52": { SAM: 2.9, MAM: 3.2, Normal: 4.6, Overweight: 5.1 },
+      "52.5": { SAM: 3, MAM: 3.3, Normal: 4.7, Overweight: 5.2 },
+      "53": { SAM: 3.1, MAM: 3.4, Normal: 4.9, Overweight: 5.4 },
+      "53.5": { SAM: 3.2, MAM: 3.5, Normal: 5, Overweight: 5.5 },
+      "54": { SAM: 3.3, MAM: 3.6, Normal: 5.2, Overweight: 5.7 },
+      "54.5": { SAM: 3.4, MAM: 3.7, Normal: 5.3, Overweight: 5.9 },
+      "55": { SAM: 3.5, MAM: 3.8, Normal: 5.5, Overweight: 6.1 },
+      "55.5": { SAM: 3.6, MAM: 3.9, Normal: 5.7, Overweight: 6.3 },
+      "56": { SAM: 3.7, MAM: 4, Normal: 5.8, Overweight: 6.4 },
+      "56.5": { SAM: 3.8, MAM: 4.1, Normal: 6, Overweight: 6.6 },
+      "57": { SAM: 3.9, MAM: 4.3, Normal: 6.1, Overweight: 6.8 },
+      "57.5": { SAM: 4, MAM: 4.4, Normal: 6.3, Overweight: 7 },
+      "58": { SAM: 4.1, MAM: 4.5, Normal: 6.5, Overweight: 7.1 },
+      "58.5": { SAM: 4.2, MAM: 4.6, Normal: 6.6, Overweight: 7.3 },
+      "59": { SAM: 4.3, MAM: 4.7, Normal: 6.8, Overweight: 7.5 },
+      "59.5": { SAM: 4.4, MAM: 4.8, Normal: 6.9, Overweight: 7.7 },
+      "60": { SAM: 4.5, MAM: 4.9, Normal: 7.1, Overweight: 7.8 },
+      "60.5": { SAM: 4.6, MAM: 5, Normal: 7.3, Overweight: 8 },
+      "61": { SAM: 4.7, MAM: 5.1, Normal: 7.4, Overweight: 8.2 },
+      "61.5": { SAM: 4.8, MAM: 5.2, Normal: 7.6, Overweight: 8.4 },
+      "62": { SAM: 4.9, MAM: 5.3, Normal: 7.7, Overweight: 8.5 },
+      "62.5": { SAM: 5, MAM: 5.4, Normal: 7.8, Overweight: 8.7 },
+      "63": { SAM: 5.1, MAM: 5.5, Normal: 8, Overweight: 8.8 },
+      "63.5": { SAM: 5.2, MAM: 5.6, Normal: 8.1, Overweight: 9 },
+      "64": { SAM: 5.3, MAM: 5.7, Normal: 8.3, Overweight: 9.1 },
+      "64.5": { SAM: 5.4, MAM: 5.8, Normal: 8.4, Overweight: 9.3 },
+      "65": { SAM: 5.5, MAM: 5.9, Normal: 8.6, Overweight: 9.5 },
+      "65.5": { SAM: 5.5, MAM: 6, Normal: 8.7, Overweight: 9.6 },
+      "66": { SAM: 5.6, MAM: 6.1, Normal: 8.8, Overweight: 9.8 },
+      "66.5": { SAM: 5.7, MAM: 6.2, Normal: 9, Overweight: 9.9 },
+      "67": { SAM: 5.8, MAM: 6.3, Normal: 9.1, Overweight: 10 },
+      "67.5": { SAM: 5.9, MAM: 6.4, Normal: 9.2, Overweight: 10.2 },
+      "68": { SAM: 6, MAM: 6.5, Normal: 9.4, Overweight: 10.3 },
+      "68.5": { SAM: 6.1, MAM: 6.6, Normal: 9.5, Overweight: 10.5 },
+      "69": { SAM: 6.1, MAM: 6.7, Normal: 9.6, Overweight: 10.6 },
+      "69.5": { SAM: 6.2, MAM: 6.8, Normal: 9.7, Overweight: 10.7 },
+      "70": { SAM: 6.3, MAM: 6.9, Normal: 9.9, Overweight: 10.9 },
+      "70.5": { SAM: 6.4, MAM: 6.9, Normal: 10, Overweight: 11 },
+      "71": { SAM: 6.5, MAM: 7, Normal: 10.1, Overweight: 11.1 },
+      "71.5": { SAM: 6.5, MAM: 7.1, Normal: 10.2, Overweight: 11.3 },
+      "72": { SAM: 6.6, MAM: 7.2, Normal: 10.3, Overweight: 11.4 },
+      "72.5": { SAM: 6.7, MAM: 7.3, Normal: 10.5, Overweight: 11.5 },
+      "73": { SAM: 6.8, MAM: 7.4, Normal: 10.6, Overweight: 11.7 },
+      "73.5": { SAM: 6.9, MAM: 7.4, Normal: 10.7, Overweight: 11.8 },
+      "74": { SAM: 6.9, MAM: 7.5, Normal: 10.8, Overweight: 11.9 },
+      "74.5": { SAM: 7, MAM: 7.6, Normal: 10.9, Overweight: 12 },
+      "75": { SAM: 7.1, MAM: 7.7, Normal: 11, Overweight: 12.2 },
+      "75.5": { SAM: 7.1, MAM: 7.8, Normal: 11.1, Overweight: 12.3 },
+      "76": { SAM: 7.2, MAM: 7.8, Normal: 11.2, Overweight: 12.4 },
+      "76.5": { SAM: 7.3, MAM: 7.9, Normal: 11.4, Overweight: 12.5 },
+      "77": { SAM: 7.4, MAM: 8, Normal: 11.5, Overweight: 12.6 },
+      "77.5": { SAM: 7.4, MAM: 8.1, Normal: 11.6, Overweight: 12.8 },
+      "78": { SAM: 7.5, MAM: 8.2, Normal: 11.7, Overweight: 12.9 },
+      "78.5": { SAM: 7.6, MAM: 8.2, Normal: 11.8, Overweight: 13 },
+      "79": { SAM: 7.7, MAM: 8.3, Normal: 11.9, Overweight: 13.1 },
+      "79.5": { SAM: 7.7, MAM: 8.4, Normal: 12, Overweight: 13.3 },
+      "80": { SAM: 7.8, MAM: 8.5, Normal: 12.1, Overweight: 13.4 },
+      "80.5": { SAM: 7.9, MAM: 8.6, Normal: 12.3, Overweight: 13.5 },
+      "81": { SAM: 8, MAM: 8.7, Normal: 12.4, Overweight: 13.7 },
+      "81.5": { SAM: 8.1, MAM: 8.8, Normal: 12.5, Overweight: 13.8 },
+      "82": { SAM: 8.1, MAM: 8.8, Normal: 12.6, Overweight: 13.9 },
+      "82.5": { SAM: 8.2, MAM: 8.9, Normal: 12.8, Overweight: 14.1 },
+      "83": { SAM: 8.3, MAM: 9, Normal: 12.9, Overweight: 14.2 },
+      "83.5": { SAM: 8.4, MAM: 9.1, Normal: 13.1, Overweight: 14.4 },
+      "84": { SAM: 8.5, MAM: 9.2, Normal: 13.2, Overweight: 14.5 },
+      "84.5": { SAM: 8.6, MAM: 9.3, Normal: 13.3, Overweight: 14.7 },
+      "85": { SAM: 8.7, MAM: 9.4, Normal: 13.5, Overweight: 14.9 },
+      "85.5": { SAM: 8.8, MAM: 9.5, Normal: 13.6, Overweight: 15 },
+      "86": { SAM: 8.9, MAM: 9.7, Normal: 13.8, Overweight: 15.2 },
+      "86.5": { SAM: 9, MAM: 9.8, Normal: 13.9, Overweight: 15.4 },
+      "87": { SAM: 9.1, MAM: 9.9, Normal: 14.1, Overweight: 15.5 },
+      "87.5": { SAM: 9.2, MAM: 10, Normal: 14.2, Overweight: 15.7 },
+      "88": { SAM: 9.3, MAM: 10.1, Normal: 14.4, Overweight: 15.9 },
+      "88.5": { SAM: 9.4, MAM: 10.2, Normal: 14.5, Overweight: 16 },
+      "89": { SAM: 9.5, MAM: 10.3, Normal: 14.7, Overweight: 16.2 },
+      "89.5": { SAM: 9.6, MAM: 10.4, Normal: 14.8, Overweight: 16.4 },
+      "90": { SAM: 9.7, MAM: 10.5, Normal: 15, Overweight: 16.5 },
+      "90.5": { SAM: 9.8, MAM: 10.6, Normal: 15.1, Overweight: 16.7 },
+      "91": { SAM: 9.9, MAM: 10.7, Normal: 15.3, Overweight: 16.9 },
+      "91.5": { SAM: 10, MAM: 10.8, Normal: 15.5, Overweight: 17 },
+      "92": { SAM: 10.1, MAM: 10.9, Normal: 15.6, Overweight: 17.2 },
+      "92.5": { SAM: 10.1, MAM: 11, Normal: 15.8, Overweight: 17.4 },
+      "93": { SAM: 10.2, MAM: 11.1, Normal: 15.9, Overweight: 17.5 },
+      "93.5": { SAM: 10.3, MAM: 11.2, Normal: 16.1, Overweight: 17.7 },
+      "94": { SAM: 10.4, MAM: 11.3, Normal: 16.2, Overweight: 17.9 },
+      "94.5": { SAM: 10.5, MAM: 11.4, Normal: 16.4, Overweight: 18 },
+      "95": { SAM: 10.6, MAM: 11.5, Normal: 16.5, Overweight: 18.2 },
+      "95.5": { SAM: 10.7, MAM: 11.6, Normal: 16.7, Overweight: 18.4 },
+      "96": { SAM: 10.8, MAM: 11.7, Normal: 16.8, Overweight: 18.6 },
+      "96.5": { SAM: 10.9, MAM: 11.8, Normal: 17, Overweight: 18.7 },
+      "97": { SAM: 11, MAM: 12, Normal: 17.1, Overweight: 18.9 },
+      "97.5": { SAM: 11.1, MAM: 12.1, Normal: 17.3, Overweight: 19.1 },
+      "98": { SAM: 11.2, MAM: 12.2, Normal: 17.5, Overweight: 19.3 },
+      "98.5": { SAM: 11.3, MAM: 12.3, Normal: 17.6, Overweight: 19.5 },
+      "99": { SAM: 11.4, MAM: 12.4, Normal: 17.8, Overweight: 19.6 },
+      "99.5": { SAM: 11.5, MAM: 12.5, Normal: 18, Overweight: 19.8 },
+      "100": { SAM: 11.6, MAM: 12.6, Normal: 18.1, Overweight: 20 },
+      "100.5": { SAM: 11.7, MAM: 12.7, Normal: 18.3, Overweight: 20.2 },
+      "101": { SAM: 11.8, MAM: 12.8, Normal: 18.5, Overweight: 20.4 },
+      "101.5": { SAM: 11.9, MAM: 13, Normal: 18.7, Overweight: 20.6 },
+      "102": { SAM: 12, MAM: 13.1, Normal: 18.9, Overweight: 20.8 },
+      "102.5": { SAM: 12.1, MAM: 13.2, Normal: 19, Overweight: 21 },
+      "103": { SAM: 12.3, MAM: 13.3, Normal: 19.2, Overweight: 21.3 },
+      "103.5": { SAM: 12.4, MAM: 13.5, Normal: 19.4, Overweight: 21.5 },
+      "104": { SAM: 12.5, MAM: 13.6, Normal: 19.6, Overweight: 21.7 },
+      "104.5": { SAM: 12.6, MAM: 13.7, Normal: 19.8, Overweight: 21.9 },
+      "105": { SAM: 12.7, MAM: 13.8, Normal: 20, Overweight: 22.2 },
+      "105.5": { SAM: 12.8, MAM: 14, Normal: 20.2, Overweight: 22.4 },
+      "106": { SAM: 13, MAM: 14.1, Normal: 20.5, Overweight: 22.6 },
+      "106.5": { SAM: 13.1, MAM: 14.3, Normal: 20.7, Overweight: 22.9 },
+      "107": { SAM: 13.2, MAM: 14.4, Normal: 20.9, Overweight: 23.1 },
+      "107.5": { SAM: 13.3, MAM: 14.5, Normal: 21.1, Overweight: 23.4 },
+      "108": { SAM: 13.5, MAM: 14.7, Normal: 21.3, Overweight: 23.6 },
+      "108.5": { SAM: 13.6, MAM: 14.8, Normal: 21.6, Overweight: 23.9 },
+      "109": { SAM: 13.7, MAM: 15, Normal: 21.8, Overweight: 24.2 },
+      "109.5": { SAM: 13.9, MAM: 15.1, Normal: 22, Overweight: 24.4 },
+      "110": { SAM: 14, MAM: 15.3, Normal: 22.3, Overweight: 24.7 }
+    },
+    "2-5": {
+      "65": { SAM: 5.6, MAM: 6.1, Normal: 8.7, Overweight: 9.7 },
+      "65.5": { SAM: 5.7, MAM: 6.2, Normal: 8.9, Overweight: 9.8 },
+      "66": { SAM: 5.8, MAM: 6.3, Normal: 9, Overweight: 10 },
+      "66.5": { SAM: 5.8, MAM: 6.4, Normal: 9.1, Overweight: 10.1 },
+      "67": { SAM: 5.9, MAM: 6.4, Normal: 9.3, Overweight: 10.2 },
+      "67.5": { SAM: 6, MAM: 6.5, Normal: 9.4, Overweight: 10.4 },
+      "68": { SAM: 6.1, MAM: 6.6, Normal: 9.5, Overweight: 10.5 },
+      "68.5": { SAM: 6.2, MAM: 6.7, Normal: 9.7, Overweight: 10.7 },
+      "69": { SAM: 6.3, MAM: 6.8, Normal: 9.8, Overweight: 10.8 },
+      "69.5": { SAM: 6.3, MAM: 6.9, Normal: 9.9, Overweight: 10.9 },
+      "70": { SAM: 6.4, MAM: 7, Normal: 10, Overweight: 11.1 },
+      "70.5": { SAM: 6.5, MAM: 7.1, Normal: 10.1, Overweight: 11.2 },
+      "71": { SAM: 6.6, MAM: 7.1, Normal: 10.3, Overweight: 11.3 },
+      "71.5": { SAM: 6.7, MAM: 7.2, Normal: 10.4, Overweight: 11.5 },
+      "72": { SAM: 6.7, MAM: 7.3, Normal: 10.5, Overweight: 11.6 },
+      "72.5": { SAM: 6.8, MAM: 7.4, Normal: 10.6, Overweight: 11.7 },
+      "73": { SAM: 6.9, MAM: 7.5, Normal: 10.7, Overweight: 11.8 },
+      "73.5": { SAM: 7, MAM: 7.6, Normal: 10.8, Overweight: 12 },
+      "74": { SAM: 7, MAM: 7.6, Normal: 11, Overweight: 12.1 },
+      "74.5": { SAM: 7.1, MAM: 7.7, Normal: 11.1, Overweight: 12.2 },
+      "75": { SAM: 7.2, MAM: 7.8, Normal: 11.2, Overweight: 12.3 },
+      "75.5": { SAM: 7.2, MAM: 7.9, Normal: 11.3, Overweight: 12.5 },
+      "76": { SAM: 7.3, MAM: 8, Normal: 11.4, Overweight: 12.6 },
+      "76.5": { SAM: 7.4, MAM: 8, Normal: 11.5, Overweight: 12.7 },
+      "77": { SAM: 7.5, MAM: 8.1, Normal: 11.6, Overweight: 12.8 },
+      "77.5": { SAM: 7.5, MAM: 8.2, Normal: 11.7, Overweight: 12.9 },
+      "78": { SAM: 7.6, MAM: 8.3, Normal: 11.8, Overweight: 13.1 },
+      "78.5": { SAM: 7.7, MAM: 8.4, Normal: 12, Overweight: 13.2 },
+      "79": { SAM: 7.8, MAM: 8.4, Normal: 12.1, Overweight: 13.3 },
+      "79.5": { SAM: 7.8, MAM: 8.5, Normal: 12.2, Overweight: 13.4 },
+      "80": { SAM: 7.9, MAM: 8.6, Normal: 12.3, Overweight: 13.6 },
+      "80.5": { SAM: 8, MAM: 8.7, Normal: 12.4, Overweight: 13.7 },
+      "81": { SAM: 8.1, MAM: 8.8, Normal: 12.6, Overweight: 13.9 },
+      "81.5": { SAM: 8.2, MAM: 8.9, Normal: 12.7, Overweight: 14 },
+      "82": { SAM: 8.3, MAM: 9, Normal: 12.8, Overweight: 14.1 },
+      "82.5": { SAM: 8.4, MAM: 9.1, Normal: 13, Overweight: 14.3 },
+      "83": { SAM: 8.5, MAM: 9.2, Normal: 13.1, Overweight: 14.5 },
+      "83.5": { SAM: 8.5, MAM: 9.3, Normal: 13.3, Overweight: 14.6 },
+      "84": { SAM: 8.6, MAM: 9.4, Normal: 13.4, Overweight: 14.8 },
+      "84.5": { SAM: 8.7, MAM: 9.5, Normal: 13.5, Overweight: 14.9 },
+      "85": { SAM: 8.8, MAM: 9.6, Normal: 13.7, Overweight: 15.1 },
+      "85.5": { SAM: 8.9, MAM: 9.7, Normal: 13.8, Overweight: 15.3 },
+      "86": { SAM: 9, MAM: 9.8, Normal: 14, Overweight: 15.4 },
+      "86.5": { SAM: 9.1, MAM: 9.9, Normal: 14.2, Overweight: 15.6 },
+      "87": { SAM: 9.2, MAM: 10, Normal: 14.3, Overweight: 15.8 },
+      "87.5": { SAM: 9.3, MAM: 10.1, Normal: 14.5, Overweight: 15.9 },
+      "88": { SAM: 9.4, MAM: 10.2, Normal: 14.6, Overweight: 16.1 },
+      "88.5": { SAM: 9.5, MAM: 10.3, Normal: 14.8, Overweight: 16.3 },
+      "89": { SAM: 9.6, MAM: 10.4, Normal: 14.9, Overweight: 16.4 },
+      "89.5": { SAM: 9.7, MAM: 10.5, Normal: 15.1, Overweight: 16.6 },
+      "90": { SAM: 9.8, MAM: 10.6, Normal: 15.2, Overweight: 16.8 },
+      "90.5": { SAM: 9.9, MAM: 10.7, Normal: 15.4, Overweight: 16.9 },
+      "91": { SAM: 10, MAM: 10.9, Normal: 15.5, Overweight: 17.1 },
+      "91.5": { SAM: 10.1, MAM: 11, Normal: 15.7, Overweight: 17.3 },
+      "92": { SAM: 10.2, MAM: 11.1, Normal: 15.8, Overweight: 17.4 },
+      "92.5": { SAM: 10.3, MAM: 11.2, Normal: 16, Overweight: 17.6 },
+      "93": { SAM: 10.4, MAM: 11.3, Normal: 16.1, Overweight: 17.8 },
+      "93.5": { SAM: 10.5, MAM: 11.4, Normal: 16.3, Overweight: 17.9 },
+      "94": { SAM: 10.6, MAM: 11.5, Normal: 16.4, Overweight: 18.1 },
+      "94.5": { SAM: 10.7, MAM: 11.6, Normal: 16.6, Overweight: 18.3 },
+      "95": { SAM: 10.8, MAM: 11.7, Normal: 16.7, Overweight: 18.5 },
+      "95.5": { SAM: 10.8, MAM: 11.8, Normal: 16.9, Overweight: 18.6 },
+      "96": { SAM: 10.9, MAM: 11.9, Normal: 17, Overweight: 18.8 },
+      "96.5": { SAM: 11, MAM: 12, Normal: 17.2, Overweight: 19 },
+      "97": { SAM: 11.1, MAM: 12.1, Normal: 17.4, Overweight: 19.2 },
+      "97.5": { SAM: 11.2, MAM: 12.2, Normal: 17.5, Overweight: 19.3 },
+      "98": { SAM: 11.3, MAM: 12.3, Normal: 17.7, Overweight: 19.5 },
+      "98.5": { SAM: 11.4, MAM: 12.4, Normal: 17.9, Overweight: 19.7 },
+      "99": { SAM: 11.5, MAM: 12.5, Normal: 18, Overweight: 19.9 },
+      "99.5": { SAM: 11.6, MAM: 12.7, Normal: 18.2, Overweight: 20.1 },
+      "100": { SAM: 11.7, MAM: 12.8, Normal: 18.4, Overweight: 20.3 },
+      "100.5": { SAM: 11.9, MAM: 12.9, Normal: 18.6, Overweight: 20.5 },
+      "101": { SAM: 12, MAM: 13, Normal: 18.7, Overweight: 20.7 },
+      "101.5": { SAM: 12.1, MAM: 13.1, Normal: 18.9, Overweight: 20.9 },
+      "102": { SAM: 12.2, MAM: 13.3, Normal: 19.1, Overweight: 21.1 },
+      "102.5": { SAM: 12.3, MAM: 13.4, Normal: 19.3, Overweight: 21.4 },
+      "103": { SAM: 12.4, MAM: 13.5, Normal: 19.5, Overweight: 21.6 },
+      "103.5": { SAM: 12.5, MAM: 13.6, Normal: 19.7, Overweight: 21.8 },
+      "104": { SAM: 12.6, MAM: 13.8, Normal: 19.9, Overweight: 22 },
+      "104.5": { SAM: 12.8, MAM: 13.9, Normal: 20.1, Overweight: 22.3 },
+      "105": { SAM: 12.9, MAM: 14, Normal: 20.3, Overweight: 22.5 },
+      "105.5": { SAM: 13, MAM: 14.2, Normal: 20.5, Overweight: 22.7 },
+      "106": { SAM: 13.1, MAM: 14.3, Normal: 20.8, Overweight: 23 },
+      "106.5": { SAM: 13.3, MAM: 14.5, Normal: 21, Overweight: 23.2 },
+      "107": { SAM: 13.4, MAM: 14.6, Normal: 21.2, Overweight: 23.5 },
+      "107.5": { SAM: 13.5, MAM: 14.7, Normal: 21.4, Overweight: 23.7 },
+      "108": { SAM: 13.7, MAM: 14.9, Normal: 21.7, Overweight: 24 },
+      "108.5": { SAM: 13.8, MAM: 15, Normal: 21.9, Overweight: 24.3 },
+      "109": { SAM: 13.9, MAM: 15.2, Normal: 22.1, Overweight: 24.5 },
+      "109.5": { SAM: 14.1, MAM: 15.4, Normal: 22.4, Overweight: 24.8 },
+      "110": { SAM: 14.2, MAM: 15.5, Normal: 22.6, Overweight: 25.1 },
+      "110.5": { SAM: 14.4, MAM: 15.7, Normal: 22.9, Overweight: 25.4 },
+      "111": { SAM: 14.5, MAM: 15.8, Normal: 23.1, Overweight: 25.7 },
+      "111.5": { SAM: 14.7, MAM: 16, Normal: 23.4, Overweight: 26 },
+      "112": { SAM: 14.8, MAM: 16.2, Normal: 23.6, Overweight: 26.2 },
+      "112.5": { SAM: 15, MAM: 16.3, Normal: 23.9, Overweight: 26.5 },
+      "113": { SAM: 15.1, MAM: 16.5, Normal: 24.2, Overweight: 26.8 },
+      "113.5": { SAM: 15.3, MAM: 16.7, Normal: 24.4, Overweight: 27.1 },
+      "114": { SAM: 15.4, MAM: 16.8, Normal: 24.7, Overweight: 27.4 },
+      "114.5": { SAM: 15.6, MAM: 17, Normal: 25, Overweight: 27.8 },
+      "115": { SAM: 15.7, MAM: 17.2, Normal: 25.2, Overweight: 28.1 },
+      "115.5": { SAM: 15.9, MAM: 17.3, Normal: 25.5, Overweight: 28.4 },
+      "116": { SAM: 16, MAM: 17.5, Normal: 25.8, Overweight: 28.7 },
+      "116.5": { SAM: 16.2, MAM: 17.7, Normal: 26.1, Overweight: 29 },
+      "117": { SAM: 16.3, MAM: 17.8, Normal: 26.3, Overweight: 29.3 },
+      "117.5": { SAM: 16.5, MAM: 18, Normal: 26.6, Overweight: 29.6 },
+      "118": { SAM: 16.6, MAM: 18.2, Normal: 26.9, Overweight: 29.9 },
+      "118.5": { SAM: 16.8, MAM: 18.4, Normal: 27.2, Overweight: 30.3 },
+      "119": { SAM: 16.9, MAM: 18.5, Normal: 27.4, Overweight: 30.6 },
+      "119.5": { SAM: 17.1, MAM: 18.7, Normal: 27.7, Overweight: 30.9 },
+      "120": { SAM: 17.3, MAM: 18.9, Normal: 28, Overweight: 31.2 }
+    }
+  },
+  "boy": {
+    "0-2": {
+      "45": { SAM: 1.9, MAM: 2, Normal: 3, Overweight: 3.3 },
+      "45.5": { SAM: 1.9, MAM: 2.1, Normal: 3.1, Overweight: 3.4 },
+      "46": { SAM: 2, MAM: 2.2, Normal: 3.1, Overweight: 3.5 },
+      "46.5": { SAM: 2.1, MAM: 2.3, Normal: 3.2, Overweight: 3.6 },
+      "47": { SAM: 2.1, MAM: 2.3, Normal: 3.3, Overweight: 3.7 },
+      "47.5": { SAM: 2.2, MAM: 2.4, Normal: 3.4, Overweight: 3.8 },
+      "48": { SAM: 2.3, MAM: 2.5, Normal: 3.6, Overweight: 3.9 },
+      "48.5": { SAM: 2.3, MAM: 2.6, Normal: 3.7, Overweight: 4 },
+      "49": { SAM: 2.4, MAM: 2.6, Normal: 3.8, Overweight: 4.2 },
+      "49.5": { SAM: 2.5, MAM: 2.7, Normal: 3.9, Overweight: 4.3 },
+      "50": { SAM: 2.6, MAM: 2.8, Normal: 4, Overweight: 4.4 },
+      "50.5": { SAM: 2.7, MAM: 2.9, Normal: 4.1, Overweight: 4.5 },
+      "51": { SAM: 2.7, MAM: 3, Normal: 4.2, Overweight: 4.7 },
+      "51.5": { SAM: 2.8, MAM: 3.1, Normal: 4.4, Overweight: 4.8 },
+      "52": { SAM: 2.9, MAM: 3.2, Normal: 4.5, Overweight: 5 },
+      "52.5": { SAM: 3, MAM: 3.3, Normal: 4.6, Overweight: 5.1 },
+      "53": { SAM: 3.1, MAM: 3.4, Normal: 4.8, Overweight: 5.3 },
+      "53.5": { SAM: 3.2, MAM: 3.5, Normal: 4.9, Overweight: 5.4 },
+      "54": { SAM: 3.3, MAM: 3.6, Normal: 5.1, Overweight: 5.6 },
+      "54.5": { SAM: 3.4, MAM: 3.7, Normal: 5.3, Overweight: 5.8 },
+      "55": { SAM: 3.6, MAM: 3.8, Normal: 5.4, Overweight: 6 },
+      "55.5": { SAM: 3.7, MAM: 4, Normal: 5.6, Overweight: 6.1 },
+      "56": { SAM: 3.8, MAM: 4.1, Normal: 5.8, Overweight: 6.3 },
+      "56.5": { SAM: 3.9, MAM: 4.2, Normal: 5.9, Overweight: 6.5 },
+      "57": { SAM: 4, MAM: 4.3, Normal: 6.1, Overweight: 6.7 },
+      "57.5": { SAM: 4.1, MAM: 4.5, Normal: 6.3, Overweight: 6.9 },
+      "58": { SAM: 4.3, MAM: 4.6, Normal: 6.4, Overweight: 7.1 },
+      "58.5": { SAM: 4.4, MAM: 4.7, Normal: 6.6, Overweight: 7.2 },
+      "59": { SAM: 4.5, MAM: 4.8, Normal: 6.8, Overweight: 7.4 },
+      "59.5": { SAM: 4.6, MAM: 5, Normal: 7, Overweight: 7.6 },
+      "60": { SAM: 4.7, MAM: 5.1, Normal: 7.1, Overweight: 7.8 },
+      "60.5": { SAM: 4.8, MAM: 5.2, Normal: 7.3, Overweight: 8 },
+      "61": { SAM: 4.9, MAM: 5.3, Normal: 7.4, Overweight: 8.1 },
+      "61.5": { SAM: 5, MAM: 5.4, Normal: 7.6, Overweight: 8.3 },
+      "62": { SAM: 5.1, MAM: 5.6, Normal: 7.7, Overweight: 8.5 },
+      "62.5": { SAM: 5.2, MAM: 5.7, Normal: 7.9, Overweight: 8.6 },
+      "63": { SAM: 5.3, MAM: 5.8, Normal: 8, Overweight: 8.8 },
+      "63.5": { SAM: 5.4, MAM: 5.9, Normal: 8.2, Overweight: 8.9 },
+      "64": { SAM: 5.5, MAM: 6, Normal: 8.3, Overweight: 9.1 },
+      "64.5": { SAM: 5.6, MAM: 6.1, Normal: 8.5, Overweight: 9.3 },
+      "65": { SAM: 5.7, MAM: 6.2, Normal: 8.6, Overweight: 9.4 },
+      "65.5": { SAM: 5.8, MAM: 6.3, Normal: 8.7, Overweight: 9.6 },
+      "66": { SAM: 5.9, MAM: 6.4, Normal: 8.9, Overweight: 9.7 },
+      "66.5": { SAM: 6, MAM: 6.5, Normal: 9, Overweight: 9.9 },
+      "67": { SAM: 6.1, MAM: 6.6, Normal: 9.2, Overweight: 10 },
+      "67.5": { SAM: 6.2, MAM: 6.7, Normal: 9.3, Overweight: 10.2 },
+      "68": { SAM: 6.3, MAM: 6.8, Normal: 9.4, Overweight: 10.3 },
+      "68.5": { SAM: 6.4, MAM: 6.9, Normal: 9.6, Overweight: 10.5 },
+      "69": { SAM: 6.5, MAM: 7, Normal: 9.7, Overweight: 10.6 },
+      "69.5": { SAM: 6.6, MAM: 7.1, Normal: 9.8, Overweight: 10.8 },
+      "70": { SAM: 6.6, MAM: 7.2, Normal: 10, Overweight: 10.9 },
+      "70.5": { SAM: 6.7, MAM: 7.3, Normal: 10.1, Overweight: 11.1 },
+      "71": { SAM: 6.8, MAM: 7.4, Normal: 10.2, Overweight: 11.2 },
+      "71.5": { SAM: 6.9, MAM: 7.5, Normal: 10.4, Overweight: 11.3 },
+      "72": { SAM: 7, MAM: 7.6, Normal: 10.5, Overweight: 11.5 },
+      "72.5": { SAM: 7.1, MAM: 7.6, Normal: 10.6, Overweight: 11.6 },
+      "73": { SAM: 7.2, MAM: 7.7, Normal: 10.8, Overweight: 11.8 },
+      "73.5": { SAM: 7.2, MAM: 7.8, Normal: 10.9, Overweight: 11.9 },
+      "74": { SAM: 7.3, MAM: 7.9, Normal: 11, Overweight: 12.1 },
+      "74.5": { SAM: 7.4, MAM: 8, Normal: 11.2, Overweight: 12.2 },
+      "75": { SAM: 7.5, MAM: 8.1, Normal: 11.3, Overweight: 12.3 },
+      "75.5": { SAM: 7.6, MAM: 8.2, Normal: 11.4, Overweight: 12.5 },
+      "76": { SAM: 7.6, MAM: 8.3, Normal: 11.5, Overweight: 12.6 },
+      "76.5": { SAM: 7.7, MAM: 8.3, Normal: 11.6, Overweight: 12.7 },
+      "77": { SAM: 7.8, MAM: 8.4, Normal: 11.7, Overweight: 12.8 },
+      "77.5": { SAM: 7.9, MAM: 8.5, Normal: 11.9, Overweight: 13 },
+      "78": { SAM: 7.9, MAM: 8.6, Normal: 12, Overweight: 13.1 },
+      "78.5": { SAM: 8, MAM: 8.7, Normal: 12.1, Overweight: 13.2 },
+      "79": { SAM: 8.1, MAM: 8.7, Normal: 12.2, Overweight: 13.3 },
+      "79.5": { SAM: 8.2, MAM: 8.8, Normal: 12.3, Overweight: 13.4 },
+      "80": { SAM: 8.2, MAM: 8.9, Normal: 12.4, Overweight: 13.6 },
+      "80.5": { SAM: 8.3, MAM: 9, Normal: 12.5, Overweight: 13.7 },
+      "81": { SAM: 8.4, MAM: 9.1, Normal: 12.6, Overweight: 13.8 },
+      "81.5": { SAM: 8.5, MAM: 9.1, Normal: 12.7, Overweight: 13.9 },
+      "82": { SAM: 8.5, MAM: 9.2, Normal: 12.8, Overweight: 14 },
+      "82.5": { SAM: 8.6, MAM: 9.3, Normal: 13, Overweight: 14.2 },
+      "83": { SAM: 8.7, MAM: 9.4, Normal: 13.1, Overweight: 14.3 },
+      "83.5": { SAM: 8.8, MAM: 9.5, Normal: 13.2, Overweight: 14.4 },
+      "84": { SAM: 8.9, MAM: 9.6, Normal: 13.3, Overweight: 14.6 },
+      "84.5": { SAM: 9, MAM: 9.7, Normal: 13.5, Overweight: 14.7 },
+      "85": { SAM: 9.1, MAM: 9.8, Normal: 13.6, Overweight: 14.9 },
+      "85.5": { SAM: 9.2, MAM: 9.9, Normal: 13.7, Overweight: 15 },
+      "86": { SAM: 9.3, MAM: 10, Normal: 13.9, Overweight: 15.2 },
+      "86.5": { SAM: 9.4, MAM: 10.1, Normal: 14, Overweight: 15.3 },
+      "87": { SAM: 9.5, MAM: 10.2, Normal: 14.2, Overweight: 15.5 },
+      "87.5": { SAM: 9.6, MAM: 10.4, Normal: 14.3, Overweight: 15.6 },
+      "88": { SAM: 9.7, MAM: 10.5, Normal: 14.5, Overweight: 15.8 },
+      "88.5": { SAM: 9.8, MAM: 10.6, Normal: 14.6, Overweight: 15.9 },
+      "89": { SAM: 9.9, MAM: 10.7, Normal: 14.7, Overweight: 16.1 },
+      "89.5": { SAM: 10, MAM: 10.8, Normal: 14.9, Overweight: 16.2 },
+      "90": { SAM: 10.1, MAM: 10.9, Normal: 15, Overweight: 16.4 },
+      "90.5": { SAM: 10.2, MAM: 11, Normal: 15.1, Overweight: 16.5 },
+      "91": { SAM: 10.3, MAM: 11.1, Normal: 15.3, Overweight: 16.7 },
+      "91.5": { SAM: 10.4, MAM: 11.2, Normal: 15.4, Overweight: 16.8 },
+      "92": { SAM: 10.5, MAM: 11.3, Normal: 15.6, Overweight: 17 },
+      "92.5": { SAM: 10.6, MAM: 11.4, Normal: 15.7, Overweight: 17.1 },
+      "93": { SAM: 10.7, MAM: 11.5, Normal: 15.8, Overweight: 17.3 },
+      "93.5": { SAM: 10.7, MAM: 11.6, Normal: 16, Overweight: 17.4 },
+      "94": { SAM: 10.8, MAM: 11.7, Normal: 16.1, Overweight: 17.6 },
+      "94.5": { SAM: 10.9, MAM: 11.8, Normal: 16.3, Overweight: 17.7 },
+      "95": { SAM: 11, MAM: 11.9, Normal: 16.4, Overweight: 17.9 },
+      "95.5": { SAM: 11.1, MAM: 12, Normal: 16.5, Overweight: 18 },
+      "96": { SAM: 11.2, MAM: 12.1, Normal: 16.7, Overweight: 18.2 },
+      "96.5": { SAM: 11.3, MAM: 12.2, Normal: 16.8, Overweight: 18.4 },
+      "97": { SAM: 11.4, MAM: 12.3, Normal: 17, Overweight: 18.5 },
+      "97.5": { SAM: 11.5, MAM: 12.4, Normal: 17.1, Overweight: 18.7 },
+      "98": { SAM: 11.6, MAM: 12.5, Normal: 17.3, Overweight: 18.9 },
+      "98.5": { SAM: 11.7, MAM: 12.6, Normal: 17.5, Overweight: 19.1 },
+      "99": { SAM: 11.8, MAM: 12.7, Normal: 17.6, Overweight: 19.2 },
+      "99.5": { SAM: 11.9, MAM: 12.8, Normal: 17.8, Overweight: 19.4 },
+      "100": { SAM: 12, MAM: 12.9, Normal: 18, Overweight: 19.6 },
+      "100.5": { SAM: 12.1, MAM: 13, Normal: 18.1, Overweight: 19.8 },
+      "101": { SAM: 12.2, MAM: 13.2, Normal: 18.3, Overweight: 20 },
+      "101.5": { SAM: 12.3, MAM: 13.3, Normal: 18.5, Overweight: 20.2 },
+      "102": { SAM: 12.4, MAM: 13.4, Normal: 18.7, Overweight: 20.4 },
+      "102.5": { SAM: 12.5, MAM: 13.5, Normal: 18.8, Overweight: 20.6 },
+      "103": { SAM: 12.6, MAM: 13.6, Normal: 19, Overweight: 20.8 },
+      "103.5": { SAM: 12.7, MAM: 13.7, Normal: 19.2, Overweight: 21 },
+      "104": { SAM: 12.8, MAM: 13.9, Normal: 19.4, Overweight: 21.2 },
+      "104.5": { SAM: 12.9, MAM: 14, Normal: 19.6, Overweight: 21.5 },
+      "105": { SAM: 13, MAM: 14.1, Normal: 19.8, Overweight: 21.7 },
+      "105.5": { SAM: 13.2, MAM: 14.2, Normal: 20, Overweight: 21.9 },
+      "106": { SAM: 13.3, MAM: 14.4, Normal: 20.2, Overweight: 22.1 },
+      "106.5": { SAM: 13.4, MAM: 14.5, Normal: 20.4, Overweight: 22.4 },
+      "107": { SAM: 13.5, MAM: 14.6, Normal: 20.6, Overweight: 22.6 },
+      "107.5": { SAM: 13.6, MAM: 14.7, Normal: 20.8, Overweight: 22.8 },
+      "108": { SAM: 13.7, MAM: 14.9, Normal: 21, Overweight: 23.1 },
+      "108.5": { SAM: 13.8, MAM: 15, Normal: 21.2, Overweight: 23.3 },
+      "109": { SAM: 14, MAM: 15.1, Normal: 21.4, Overweight: 23.6 },
+      "109.5": { SAM: 14.1, MAM: 15.3, Normal: 21.7, Overweight: 23.8 },
+      "110": { SAM: 14.2, MAM: 15.4, Normal: 21.9, Overweight: 24.1 }
+    },
+    "2-5": {
+      "65": { SAM: 5.9, MAM: 6.3, Normal: 8.8, Overweight: 9.6 },
+      "65.5": { SAM: 6, MAM: 6.4, Normal: 8.9, Overweight: 9.8 },
+      "66": { SAM: 6.1, MAM: 6.5, Normal: 9.1, Overweight: 9.9 },
+      "66.5": { SAM: 6.1, MAM: 6.6, Normal: 9.2, Overweight: 10.1 },
+      "67": { SAM: 6.2, MAM: 6.7, Normal: 9.4, Overweight: 10.2 },
+      "67.5": { SAM: 6.3, MAM: 6.8, Normal: 9.5, Overweight: 10.4 },
+      "68": { SAM: 6.4, MAM: 6.9, Normal: 9.6, Overweight: 10.5 },
+      "68.5": { SAM: 6.5, MAM: 7, Normal: 9.8, Overweight: 10.7 },
+      "69": { SAM: 6.6, MAM: 7.1, Normal: 9.9, Overweight: 10.8 },
+      "69.5": { SAM: 6.7, MAM: 7.2, Normal: 10, Overweight: 11 },
+      "70": { SAM: 6.8, MAM: 7.3, Normal: 10.2, Overweight: 11.1 },
+      "70.5": { SAM: 6.9, MAM: 7.4, Normal: 10.3, Overweight: 11.3 },
+      "71": { SAM: 6.9, MAM: 7.5, Normal: 10.4, Overweight: 11.4 },
+      "71.5": { SAM: 7, MAM: 7.6, Normal: 10.6, Overweight: 11.6 },
+      "72": { SAM: 7.1, MAM: 7.7, Normal: 10.7, Overweight: 11.7 },
+      "72.5": { SAM: 7.2, MAM: 7.8, Normal: 10.8, Overweight: 11.8 },
+      "73": { SAM: 7.3, MAM: 7.9, Normal: 11, Overweight: 12 },
+      "73.5": { SAM: 7.4, MAM: 7.9, Normal: 11.1, Overweight: 12.1 },
+      "74": { SAM: 7.4, MAM: 8, Normal: 11.2, Overweight: 12.2 },
+      "74.5": { SAM: 7.5, MAM: 8.1, Normal: 11.3, Overweight: 12.4 },
+      "75": { SAM: 7.6, MAM: 8.2, Normal: 11.4, Overweight: 12.5 },
+      "75.5": { SAM: 7.7, MAM: 8.3, Normal: 11.6, Overweight: 12.6 },
+      "76": { SAM: 7.7, MAM: 8.4, Normal: 11.7, Overweight: 12.8 },
+      "76.5": { SAM: 7.8, MAM: 8.5, Normal: 11.8, Overweight: 12.9 },
+      "77": { SAM: 7.9, MAM: 8.5, Normal: 11.9, Overweight: 13 },
+      "77.5": { SAM: 8, MAM: 8.6, Normal: 12, Overweight: 13.1 },
+      "78": { SAM: 8, MAM: 8.7, Normal: 12.1, Overweight: 13.3 },
+      "78.5": { SAM: 8.1, MAM: 8.8, Normal: 12.2, Overweight: 13.4 },
+      "79": { SAM: 8.2, MAM: 8.8, Normal: 12.3, Overweight: 13.5 },
+      "79.5": { SAM: 8.3, MAM: 8.9, Normal: 12.4, Overweight: 13.6 },
+      "80": { SAM: 8.3, MAM: 9, Normal: 12.6, Overweight: 13.7 },
+      "80.5": { SAM: 8.4, MAM: 9.1, Normal: 12.7, Overweight: 13.8 },
+      "81": { SAM: 8.5, MAM: 9.2, Normal: 12.8, Overweight: 14 },
+      "81.5": { SAM: 8.6, MAM: 9.3, Normal: 12.9, Overweight: 14.1 },
+      "82": { SAM: 8.7, MAM: 9.3, Normal: 13, Overweight: 14.2 },
+      "82.5": { SAM: 8.7, MAM: 9.4, Normal: 13.1, Overweight: 14.4 },
+      "83": { SAM: 8.8, MAM: 9.5, Normal: 13.3, Overweight: 14.5 },
+      "83.5": { SAM: 8.9, MAM: 9.6, Normal: 13.4, Overweight: 14.6 },
+      "84": { SAM: 9, MAM: 9.7, Normal: 13.5, Overweight: 14.8 },
+      "84.5": { SAM: 9.1, MAM: 9.9, Normal: 13.7, Overweight: 14.9 },
+      "85": { SAM: 9.2, MAM: 10, Normal: 13.8, Overweight: 15.1 },
+      "85.5": { SAM: 9.3, MAM: 10.1, Normal: 13.9, Overweight: 15.2 },
+      "86": { SAM: 9.4, MAM: 10.2, Normal: 14.1, Overweight: 15.4 },
+      "86.5": { SAM: 9.5, MAM: 10.3, Normal: 14.2, Overweight: 15.5 },
+      "87": { SAM: 9.6, MAM: 10.4, Normal: 14.4, Overweight: 15.7 },
+      "87.5": { SAM: 9.7, MAM: 10.5, Normal: 14.5, Overweight: 15.8 },
+      "88": { SAM: 9.8, MAM: 10.6, Normal: 14.7, Overweight: 16 },
+      "88.5": { SAM: 9.9, MAM: 10.7, Normal: 14.8, Overweight: 16.1 },
+      "89": { SAM: 10, MAM: 10.8, Normal: 14.9, Overweight: 16.3 },
+      "89.5": { SAM: 10.1, MAM: 10.9, Normal: 15.1, Overweight: 16.4 },
+      "90": { SAM: 10.2, MAM: 11, Normal: 15.2, Overweight: 16.6 },
+      "90.5": { SAM: 10.3, MAM: 11.1, Normal: 15.3, Overweight: 16.7 },
+      "91": { SAM: 10.4, MAM: 11.2, Normal: 15.5, Overweight: 16.9 },
+      "91.5": { SAM: 10.5, MAM: 11.3, Normal: 15.6, Overweight: 17 },
+      "92": { SAM: 10.6, MAM: 11.4, Normal: 15.8, Overweight: 17.2 },
+      "92.5": { SAM: 10.7, MAM: 11.5, Normal: 15.9, Overweight: 17.3 },
+      "93": { SAM: 10.8, MAM: 11.6, Normal: 16, Overweight: 17.5 },
+      "93.5": { SAM: 10.9, MAM: 11.7, Normal: 16.2, Overweight: 17.6 },
+      "94": { SAM: 11, MAM: 11.8, Normal: 16.3, Overweight: 17.8 },
+      "94.5": { SAM: 11.1, MAM: 11.9, Normal: 16.5, Overweight: 17.9 },
+      "95": { SAM: 11.1, MAM: 12, Normal: 16.6, Overweight: 18.1 },
+      "95.5": { SAM: 11.2, MAM: 12.1, Normal: 16.7, Overweight: 18.3 },
+      "96": { SAM: 11.3, MAM: 12.2, Normal: 16.9, Overweight: 18.4 },
+      "96.5": { SAM: 11.4, MAM: 12.3, Normal: 17, Overweight: 18.6 },
+      "97": { SAM: 11.5, MAM: 12.4, Normal: 17.2, Overweight: 18.8 },
+      "97.5": { SAM: 11.6, MAM: 12.5, Normal: 17.4, Overweight: 18.9 },
+      "98": { SAM: 11.7, MAM: 12.6, Normal: 17.5, Overweight: 19.1 },
+      "98.5": { SAM: 11.8, MAM: 12.8, Normal: 17.7, Overweight: 19.3 },
+      "99": { SAM: 11.9, MAM: 12.9, Normal: 17.9, Overweight: 19.5 },
+      "99.5": { SAM: 12, MAM: 13, Normal: 18, Overweight: 19.7 },
+      "100": { SAM: 12.1, MAM: 13.1, Normal: 18.2, Overweight: 19.9 },
+      "100.5": { SAM: 12.2, MAM: 13.2, Normal: 18.4, Overweight: 20.1 },
+      "101": { SAM: 12.3, MAM: 13.3, Normal: 18.5, Overweight: 20.3 },
+      "101.5": { SAM: 12.4, MAM: 13.4, Normal: 18.7, Overweight: 20.5 },
+      "102": { SAM: 12.5, MAM: 13.6, Normal: 18.9, Overweight: 20.7 },
+      "102.5": { SAM: 12.6, MAM: 13.7, Normal: 19.1, Overweight: 20.9 },
+      "103": { SAM: 12.8, MAM: 13.8, Normal: 19.3, Overweight: 21.1 },
+      "103.5": { SAM: 12.9, MAM: 13.9, Normal: 19.5, Overweight: 21.3 },
+      "104": { SAM: 13, MAM: 14, Normal: 19.7, Overweight: 21.6 },
+      "104.5": { SAM: 13.1, MAM: 14.2, Normal: 19.9, Overweight: 21.8 },
+      "105": { SAM: 13.2, MAM: 14.3, Normal: 20.1, Overweight: 22 },
+      "105.5": { SAM: 13.3, MAM: 14.4, Normal: 20.3, Overweight: 22.2 },
+      "106": { SAM: 13.4, MAM: 14.5, Normal: 20.5, Overweight: 22.5 },
+      "106.5": { SAM: 13.5, MAM: 14.7, Normal: 20.7, Overweight: 22.7 },
+      "107": { SAM: 13.7, MAM: 14.8, Normal: 20.9, Overweight: 22.9 },
+      "107.5": { SAM: 13.8, MAM: 14.9, Normal: 21.1, Overweight: 23.2 },
+      "108": { SAM: 13.9, MAM: 15.1, Normal: 21.3, Overweight: 23.4 },
+      "108.5": { SAM: 14, MAM: 15.2, Normal: 21.5, Overweight: 23.7 },
+      "109": { SAM: 14.1, MAM: 15.3, Normal: 21.8, Overweight: 23.9 },
+      "109.5": { SAM: 14.3, MAM: 15.5, Normal: 22, Overweight: 24.2 },
+      "110": { SAM: 14.4, MAM: 15.6, Normal: 22.2, Overweight: 24.4 },
+      "110.5": { SAM: 14.5, MAM: 15.8, Normal: 22.4, Overweight: 24.7 },
+      "111": { SAM: 14.6, MAM: 15.9, Normal: 22.7, Overweight: 25 },
+      "111.5": { SAM: 14.8, MAM: 16, Normal: 22.9, Overweight: 25.2 },
+      "112": { SAM: 14.9, MAM: 16.2, Normal: 23.1, Overweight: 25.5 },
+      "112.5": { SAM: 15, MAM: 16.3, Normal: 23.4, Overweight: 25.8 },
+      "113": { SAM: 15.2, MAM: 16.5, Normal: 23.6, Overweight: 26 },
+      "113.5": { SAM: 15.3, MAM: 16.6, Normal: 23.9, Overweight: 26.3 },
+      "114": { SAM: 15.4, MAM: 16.8, Normal: 24.1, Overweight: 26.6 },
+      "114.5": { SAM: 15.6, MAM: 16.9, Normal: 24.4, Overweight: 26.9 },
+      "115": { SAM: 15.7, MAM: 17.1, Normal: 24.6, Overweight: 27.2 },
+      "115.5": { SAM: 15.8, MAM: 17.2, Normal: 24.9, Overweight: 27.5 },
+      "116": { SAM: 16, MAM: 17.4, Normal: 25.1, Overweight: 27.8 },
+      "116.5": { SAM: 16.1, MAM: 17.5, Normal: 25.4, Overweight: 28 },
+      "117": { SAM: 16.2, MAM: 17.7, Normal: 25.6, Overweight: 28.3 },
+      "117.5": { SAM: 16.4, MAM: 17.9, Normal: 25.9, Overweight: 28.6 },
+      "118": { SAM: 16.5, MAM: 18, Normal: 26.1, Overweight: 28.9 },
+      "118.5": { SAM: 16.7, MAM: 18.2, Normal: 26.4, Overweight: 29.2 },
+      "119": { SAM: 16.8, MAM: 18.3, Normal: 26.6, Overweight: 29.5 },
+      "119.5": { SAM: 16.9, MAM: 18.5, Normal: 26.9, Overweight: 29.8 },
+      "120": { SAM: 17.1, MAM: 18.6, Normal: 27.2, Overweight: 30.1 }
+    }
+  }
+};
+</script>
+<script id="formValidationScript">
+document.addEventListener('DOMContentLoaded', function() {
+const form = document.getElementById('assessmentForm');
+const heightInput = document.getElementById('height');
+const weightInput = document.getElementById('weight');
+const resetBtn = document.getElementById('resetBtn');
+const heightRangeInfo = document.getElementById('heightRangeInfo');
+const ageGroupRadios = document.querySelectorAll('input[name="ageGroup"]');
+
+// Set initial height range based on age group
+function updateHeightRange() {
+  const selectedAgeGroup = document.querySelector('input[name="ageGroup"]:checked')?.value;
+ 
+  if (selectedAgeGroup === '0-2') {
+    heightInput.min = 45.0;
+    heightInput.max = 100.0;
+    heightRangeInfo.textContent = 'Range: 45.0-100.0 cm (in 0.5 cm increments)';
+  } else if (selectedAgeGroup === '2-5') {
+    heightInput.min = 65.0;
+    heightInput.max = 120.0;
+    heightRangeInfo.textContent = 'Range: 65.0-120.0 cm (in 0.5 cm increments)';
+  }
+}
+
+// Listen for age group changes
+ageGroupRadios.forEach(radio => {
+  radio.addEventListener('change', updateHeightRange);
+});
+
+// Input validation
+function validateInput(input, min, max, step) {
+  const value = parseFloat(input.value);
+  if (isNaN(value) || value < min || value > max) {
+    input.classList.add('border-red-500');
+    input.classList.remove('border-green-500');
+    return false;
+  }
+ 
+  // For height, check if it's in 0.5 increments
+  if (input === heightInput) {
+    const remainder = (value * 10) % (step * 10);
+    if (remainder !== 0) {
+      input.classList.add('border-red-500');
+      input.classList.remove('border-green-500');
+      return false;
+    }
+  }
+ 
+  input.classList.remove('border-red-500');
+  input.classList.add('border-green-500');
+  return true;
+}
+
+heightInput.addEventListener('input', () => {
+  const selectedAgeGroup = document.querySelector('input[name="ageGroup"]:checked')?.value;
+  let min = 45.0, max = 120.0;
+ 
+  if (selectedAgeGroup === '0-2') {
+    min = 45.0;
+    max = 100.0;
+  } else if (selectedAgeGroup === '2-5') {
+    min = 65.0;
+    max = 120.0;
+  }
+ 
+  validateInput(heightInput, min, max, 0.5);
+});
+
+weightInput.addEventListener('input', () => validateInput(weightInput, 1.9, 31.2, 0.1));
+
+// Reset form
+resetBtn.addEventListener('click', function() {
+  form.reset();
+  heightInput.classList.remove('border-red-500', 'border-green-500');
+  weightInput.classList.remove('border-red-500', 'border-green-500');
+  document.getElementById('resultContainer').classList.add('hidden');
+});
+});
+</script>
+<script id="assessmentLogicScript">
+document.addEventListener('DOMContentLoaded', function() {
+const form = document.getElementById('assessmentForm');
+const resultContainer = document.getElementById('resultContainer');
+const statusIndicator = document.getElementById('statusIndicator');
+const statusText = document.getElementById('statusText');
+const statusIcon = document.getElementById('statusIcon');
+const statusBar = document.getElementById('statusBar');
+const resultHeight = document.getElementById('resultHeight');
+const resultWeight = document.getElementById('resultWeight');
+const thresholdDetails = document.getElementById('thresholdDetails');
+const recommendationBox = document.getElementById('recommendationBox');
+const recommendationText = document.getElementById('recommendationText');
+const shareBtn = document.getElementById('shareBtn');
+const printBtn = document.getElementById('printBtn');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+ 
+  // Get form values
+  const gender = document.querySelector('input[name="gender"]:checked')?.value;
+  const ageGroup = document.querySelector('input[name="ageGroup"]:checked')?.value;
+  const height = parseFloat(document.getElementById('height').value);
+  const weight = parseFloat(document.getElementById('weight').value);
+ 
+  // Validate inputs
+  if (!gender || !ageGroup) {
+    alert('Please select gender and age group');
+    return;
+  }
+ 
+  // Validate height based on age group
+  let minHeight = 45.0, maxHeight = 120.0;
+  if (ageGroup === '0-2') {
+    minHeight = 45.0;
+    maxHeight = 100.0;
+  } else if (ageGroup === '2-5') {
+    minHeight = 65.0;
+    maxHeight = 120.0;
+  }
+ 
+  if (isNaN(height) || height < minHeight || height > maxHeight) {
+    alert(`Please enter a valid height between ${minHeight} and ${maxHeight} cm`);
+    return;
+  }
+ 
+  if (isNaN(weight) || weight < 1.9 || weight > 31.2) {
+    alert('Please enter a valid weight between 1.9 and 31.2 kg');
+    return;
+  }
+ 
+  // Find nearest height in the data
+  const heightKeys = Object.keys(nutritionData[gender][ageGroup])
+    .map(h => parseFloat(h))
+    .sort((a, b) => a - b);
+ 
+  let nearestHeight = heightKeys[0];
+  for (const h of heightKeys) {
+    if (Math.abs(h - height) < Math.abs(nearestHeight - height)) {
+      nearestHeight = h;
+    }
+  }
+ 
+  // Get thresholds for the nearest height
+  const thresholds = nutritionData[gender][ageGroup][nearestHeight.toString()];
+ 
+  // Determine nutritional status
+  let status;
+  if (weight < thresholds.SAM) {
+    status = "SAM";
+  } else if (weight < thresholds.MAM) {
+    status = "MAM";
+  } else if (weight <= thresholds.Normal) {
+    status = "Normal";
+  } else if (weight <= thresholds.Overweight) {
+    status = "Overweight";
+  } else {
+    status = "Obese";
+  }
+ 
+  // Update result UI
+  resultHeight.textContent = height.toFixed(1) + " cm";
+  resultWeight.textContent = weight.toFixed(1) + " kg";
+ 
+  // Status styling
+  statusText.textContent = status;
+  const statusConfig = {
+    "SAM": {
+      bg: "bg-red-500",
+      icon: "ri-error-warning-line",
+      barWidth: "w-1/5",
+      barColor: "bg-red-500",
+      recBg: "bg-red-50",
+      recText: "text-red-800",
+      recommendation: "Immediate medical attention required. Refer to the nearest health facility for specialized care and therapeutic feeding."
+    },
+    "MAM": {
+      bg: "bg-orange-500",
+      icon: "ri-alert-line",
+      barWidth: "w-2/5",
+      barColor: "bg-orange-500",
+      recBg: "bg-orange-50",
+      recText: "text-orange-800",
+      recommendation: "Regular monitoring needed. Provide supplementary feeding and ensure follow-up visits every two weeks."
+    },
+    "Normal": {
+      bg: "bg-green-500",
+      icon: "ri-check-line",
+      barWidth: "w-3/5",
+      barColor: "bg-green-500",
+      recBg: "bg-green-50",
+      recText: "text-green-800",
+      recommendation: "Continue with age-appropriate feeding practices and regular growth monitoring as per schedule."
+    },
+    "Overweight": {
+      bg: "bg-yellow-500",
+      icon: "ri-arrow-up-line",
+      barWidth: "w-4/5",
+      barColor: "bg-yellow-500",
+      recBg: "bg-yellow-50",
+      recText: "text-yellow-800",
+      recommendation: "Monitor dietary intake. Encourage physical activity and balanced nutrition with reduced calorie-dense foods."
+    },
+    "Obese": {
+      bg: "bg-purple-500",
+      icon: "ri-arrow-up-double-line",
+      barWidth: "w-full",
+      barColor: "bg-purple-500",
+      recBg: "bg-purple-50",
+      recText: "text-purple-800",
+      recommendation: "Refer to a pediatrician for comprehensive assessment. Implement lifestyle modifications with focus on healthy eating patterns and increased physical activity."
+    }
+  };
+ 
+  // Apply status styling
+  statusIndicator.className = `w-24 h-24 rounded-full flex items-center justify-center text-white font-bold text-xl ${statusConfig[status].bg}`;
+  statusIcon.className = `ri-lg ${statusConfig[status].icon}`;
+  statusBar.className = `h-full rounded-full ${statusConfig[status].barWidth} ${statusConfig[status].barColor}`;
+  recommendationBox.className = `p-4 rounded-lg mb-6 ${statusConfig[status].recBg} ${statusConfig[status].recText}`;
+  recommendationText.textContent = statusConfig[status].recommendation;
+ 
+  // Display thresholds
+  thresholdDetails.innerHTML = `
+    <div class="flex justify-between text-xs">
+      <span class="font-medium text-red-600">SAM</span>
+      <span>&lt; ${thresholds.SAM.toFixed(1)} kg</span>
+    </div>
+    <div class="flex justify-between text-xs">
+      <span class="font-medium text-orange-600">MAM</span>
+      <span>${thresholds.SAM.toFixed(1)} - ${thresholds.MAM.toFixed(1)} kg</span>
+    </div>
+    <div class="flex justify-between text-xs">
+      <span class="font-medium text-green-600">Normal</span>
+      <span>${thresholds.MAM.toFixed(1)} - ${thresholds.Normal.toFixed(1)} kg</span>
+    </div>
+    <div class="flex justify-between text-xs">
+      <span class="font-medium text-yellow-600">Overweight</span>
+      <span>${thresholds.Normal.toFixed(1)} - ${thresholds.Overweight.toFixed(1)} kg</span>
+    </div>
+    <div class="flex justify-between text-xs">
+      <span class="font-medium text-purple-600">Obese</span>
+      <span>&gt; ${thresholds.Overweight.toFixed(1)} kg</span>
+    </div>
+  `;
+ 
+  // Show result
+  resultContainer.classList.remove('hidden');
+  resultContainer.scrollIntoView({ behavior: 'smooth' });
+});
+
+// Share functionality
+shareBtn.addEventListener('click', function() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'Child Nutrition Assessment',
+      text: `Assessment Result: ${statusText.textContent}\nHeight: ${resultHeight.textContent}\nWeight: ${resultWeight.textContent}`
+    }).catch(err => {
+      console.error('Share failed:', err);
+    });
+  } else {
+    // Fallback for browsers that don't support sharing
+    const resultText = `Assessment Result: ${statusText.textContent}\nHeight: ${resultHeight.textContent}\nWeight: ${resultWeight.textContent}`;
+   
+    // Create a temporary textarea element to copy the text to clipboard
+    const textarea = document.createElement('textarea');
+    textarea.value = resultText;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+   
+    alert('Result copied to clipboard!');
+  }
+});
+
+// Print functionality
+printBtn.addEventListener('click', function() {
+  window.print();
+});
+});
+</script>
+<script id="ageGroupValidationScript">
+document.addEventListener('DOMContentLoaded', function() {
+const ageGroupRadios = document.querySelectorAll('input[name="ageGroup"]');
+const heightInput = document.getElementById('height');
+
+function validateHeightForAgeGroup() {
+  const selectedAgeGroup = document.querySelector('input[name="ageGroup"]:checked')?.value;
+  const height = parseFloat(heightInput.value);
+ 
+  if (!selectedAgeGroup || isNaN(height)) return;
+ 
+  if (selectedAgeGroup === '0-2' && (height < 45.0 || height > 100.0)) {
+    heightInput.classList.add('border-red-500');
+    heightInput.classList.remove('border-green-500');
+    alert('For children 0-2 years, height should be between 45.0 and 100.0 cm');
+    return false;
+  } else if (selectedAgeGroup === '2-5' && (height < 65.0 || height > 120.0)) {
+    heightInput.classList.add('border-red-500');
+    heightInput.classList.remove('border-green-500');
+    alert('For children 2-5 years, height should be between 65.0 and 120.0 cm');
+    return false;
+  }
+ 
+  return true;
+}
+
+// Validate height when age group changes
+ageGroupRadios.forEach(radio => {
+  radio.addEventListener('change', function() {
+    if (heightInput.value) {
+      validateHeightForAgeGroup();
+    }
+  });
+});
+
+// Add validation to form submission
+document.getElementById('assessmentForm').addEventListener('submit', function(e) {
+  if (!validateHeightForAgeGroup()) {
+    e.preventDefault();
+  }
+});
+});
+</script>
+</body>
+</html>
